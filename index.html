@@ -1,32 +1,453 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A letter I should have written sooner</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap');
-:root{--bg:#fff8f5;--ink:#33252b;--rose:#b95f79;--soft:#f3dce3;--muted:#8a747c}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#fff 0,var(--bg) 60%);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh} .screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:28px 18px}.screen.active{display:flex}.wrap{width:min(760px,100%);text-align:center}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--rose)}h1,h2{font-family:'Playfair Display',serif;font-weight:500;line-height:1.2}h1{font-size:clamp(38px,8vw,70px);margin:18px 0}h2{font-size:clamp(30px,5vw,46px)}p{line-height:1.85;color:#66545c}.heart{font-size:35px;color:var(--rose);animation:pulse 2s infinite}@keyframes pulse{50%{transform:scale(1.12)}}button{border:0;border-radius:30px;padding:14px 24px;font-family:inherit;font-size:15px;cursor:pointer;transition:.25s}button:hover{transform:translateY(-2px)}
-/* Gentle playful motion, without hiding or obstructing the choice */
-.choice-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:180px;min-height:58px}
-.time-choice{position:relative}
-@keyframes softWiggle{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-4px) rotate(-2deg)}75%{transform:translateX(4px) rotate(2deg)}}
-.time-choice:hover{animation:softWiggle .35s ease-in-out}.primary{background:var(--rose);color:white;box-shadow:0 8px 25px #b95f7930}.secondary{background:white;color:var(--ink);border:1px solid #ead4dc}.buttons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}.card{background:#fff;border:1px solid #f1e2e6;border-radius:24px;padding:clamp(25px,5vw,48px);box-shadow:0 20px 70px #6b435015}.letter{text-align:left;white-space:pre-line;font-size:16px}.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:24px 0}.photos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:15px}.photo-placeholder{background:linear-gradient(135deg,#f9e6eb,#fff);border:1px dashed #d8a9b9;border-radius:15px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:12px}.memory{padding:24px;border-radius:18px;background:#fff7f8;margin:14px 0}.memory h3{font-family:'Playfair Display',serif;font-weight:500;font-size:22px}.tiny{font-size:13px;color:var(--muted)}input[type=file]{max-width:100%;margin:10px}.fade{animation:fade .7s ease}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.footer{margin-top:28px;font-size:12px;color:#a48b93}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Caveat:wght@500;600&display=swap');
+
+:root {
+  --bg: #fff8f5;
+  --ink: #33252b;
+  --rose: #b95f79;
+  --soft: #f3dce3;
+  --muted: #8a747c;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #fff 0, var(--bg) 60%);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.wrap {
+  width: min(760px, 100%);
+  text-align: center;
+}
+
+.eyebrow {
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--rose);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 70px);
+  margin: 18px 0;
+}
+
+h2 {
+  font-size: clamp(30px, 5vw, 46px);
+}
+
+p {
+  line-height: 1.85;
+  color: #66545c;
+}
+
+.heart {
+  font-size: 35px;
+  color: var(--rose);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.12); }
+}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 24px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.primary {
+  background: var(--rose);
+  color: white;
+  box-shadow: 0 8px 25px #b95f7930;
+}
+
+.secondary {
+  background: white;
+  color: var(--ink);
+  border: 1px solid #ead4dc;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #f1e2e6;
+  border-radius: 24px;
+  padding: clamp(25px, 5vw, 48px);
+  box-shadow: 0 20px 70px #6b435015;
+}
+
+.letter {
+  text-align: left;
+  white-space: pre-line;
+  font-size: 16px;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 30px 0;
+}
+
+.photo-card {
+  background: white;
+  border: 1px solid #f1e2e6;
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 10px 35px #6b435010;
+  transition: .3s;
+}
+
+.photo-card:hover {
+  transform: translateY(-5px) rotate(-1deg);
+}
+
+.photo-card img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.photo-caption {
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  color: var(--rose);
+  padding: 12px 4px 5px;
+}
+
+.memory {
+  padding: 24px;
+  border-radius: 18px;
+  background: #fff7f8;
+  margin: 18px 0;
+  border: 1px solid #f5e6eb;
+}
+
+.memory h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 25px;
+}
+
+.promise-list {
+  text-align: left;
+  line-height: 2;
+  color: #66545c;
+}
+
+.tiny {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.fade {
+  animation: fade .7s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.footer {
+  margin-top: 28px;
+  font-size: 12px;
+  color: #a48b93;
+}
+
+.floating {
+  position: fixed;
+  top: -30px;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  animation: fall linear forwards;
+  opacity: .35;
+  color: #d58ba1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.screen .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+@media(max-width:500px) {
+  .photos {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
+
 <body>
-<section class="screen active" id="home"><div class="wrap fade"><div class="heart">♡</div><p class="eyebrow">A little page, from me to you</p><h1>There's something<br> I should have said sooner.</h1><p>I made this not to rush you, but to put into words what I haven't said properly.</p><div class="buttons"><button class="primary" onclick="go('apology')">Read my letter</button></div><div class="footer">Made with honesty, not expectations.</div></div></section>
-<section class="screen" id="apology"><div class="wrap fade"><div class="card"><p class="eyebrow">I'm truly sorry</p><h2>You deserved better from me.</h2><p class="letter">I am deeply sorry that I slapped you. It was wrong. Even if I say it happened accidentally, that doesn't take away the hurt or make it okay. I take responsibility for what happened.
+
+<!-- HOME -->
+<section class="screen active" id="home">
+  <div class="wrap fade">
+    <div class="heart">♡</div>
+    <p class="eyebrow">A little page, from me to you</p>
+    <h1>There's something<br>I should have said sooner.</h1>
+    <p>I made this not to rush you, but to put into words what I haven't said properly.</p>
+
+    <div class="buttons">
+      <button class="primary" onclick="go('apology')">
+        Read my letter
+      </button>
+    </div>
+
+    <div class="footer">Made with honesty, not expectations.</div>
+  </div>
+</section>
+
+<!-- APOLOGY -->
+<section class="screen" id="apology">
+  <div class="wrap fade">
+    <div class="card">
+      <p class="eyebrow">I'm truly sorry</p>
+      <h2>You deserved better from me.</h2>
+
+      <p class="letter">
+I am deeply sorry that I slapped you. It was wrong. Even if I say it happened accidentally, that doesn't take away the hurt or make it okay. I take responsibility for what happened.
 
 I'm also sorry for the times I didn't value you the way you deserved, for not being careful with your feelings, and for making you feel anything less than safe and respected.
 
-You didn't deserve that. I won't ask you to excuse it or pretend it didn't happen. I need to work on myself, my actions and the way I handle emotions—not just promise it, but prove it.</p><div class="buttons"><button class="primary" onclick="go('choice')">There's one more thing…</button></div></div></div></section>
-<section class="screen" id="choice"><div class="wrap fade"><div class="card"><div class="heart">♡</div><h2>Would you accept my apology?</h2><p>It's completely your choice. You don't owe me an answer, forgiveness or another chance.</p><div class="buttons"><button class="primary" onclick="go('accepted')">I accept your apology</button><span class="choice-wrap"><button id="timeBtn" class="secondary time-choice" onclick="go('time')">I need time</button></span></div></div></div></section>
-<section class="screen" id="accepted"><div class="wrap fade"><div class="card"><p class="eyebrow">Thank you for reading</p><h2>There are some memories I'd like to share.</h2><p>Whatever happens next, I want to carry the lesson—not repeat the hurt.</p><div class="buttons"><button class="primary" onclick="go('memories')">Open our memories ♡</button></div></div></div></section>
-<section class="screen" id="time"><div class="wrap fade"><div class="card"><p class="eyebrow">No pressure</p><h2>Take all the time you need.</h2><p>I respect your space. You don't have to reply or forgive me today. I'm sorry for hurting you, and I will work on myself regardless of what you decide.</p><div class="buttons"><button class="secondary" onclick="go('home')">Close this letter</button></div></div></div></section>
-<section class="screen" id="memories"><div class="wrap fade"><p class="eyebrow">A little memory album</p><h2>Moments that mean something to me.</h2><p class="tiny">Choose photos from your device to add them here (they stay in your browser).</p><input type="file" id="photoInput" accept="image/*" multiple onchange="loadPhotos(event)"><div class="photos" id="photos"><div class="photo-placeholder">Your photo will appear here ♡</div><div class="photo-placeholder">Add another memory</div><div class="photo-placeholder">And another one…</div></div><div class="memory"><h3>What I should do better</h3><p>Listen without defensiveness. Respect boundaries. Be gentle, especially when emotions are high. Never let anger or carelessness become hurtful actions. Make safety and respect non-negotiable.</p></div><div class="memory"><h3>A note for you</h3><p>You're a person with your own feelings, boundaries, dreams and choices. I am sorry I hurt you. You deserve care that you can feel in actions, not just words.</p></div><div class="buttons"><button class="secondary" onclick="go('home')">Back to beginning</button></div><div class="footer">This page doesn't ask for a promise from you. It is my responsibility to change.</div></div></section>
+You didn't deserve that. I won't ask you to excuse it or pretend it didn't happen. I need to work on myself, my actions and the way I handle emotions—not just promise it, but prove it.
+      </p>
+
+      <div class="buttons">
+        <button class="primary" onclick="go('choice')">
+          There's one more thing…
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHOICE -->
+<section class="screen" id="choice">
+  <div class="wrap fade">
+    <div class="card">
+      <div class="heart">♡</div>
+      <h2>Would you accept my apology?</h2>
+      <p>It's completely your choice. You don't owe me an answer, forgiveness or another chance.</p>
+
+      <div class="buttons">
+        <button class="primary" onclick="go('accepted')">
+          I accept your apology
+        </button>
+
+        <button class="secondary" onclick="go('time')">
+          I need time
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCEPTED -->
+<section class="screen" id="accepted">
+  <div class="wrap fade">
+    <div class="card">
+      <p class="eyebrow">Thank you for reading</p>
+      <h2>There are some memories I'd like to share.</h2>
+      <p>Whatever happens next, I want to carry the lesson—not repeat the hurt.</p>
+
+      <div class="buttons">
+        <button class="primary" onclick="go('memories')">
+          Open our memories ♡
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIME -->
+<section class="screen" id="time">
+  <div class="wrap fade">
+    <div class="card">
+      <p class="eyebrow">No pressure</p>
+      <h2>Take all the time you need.</h2>
+      <p>I respect your space. You don't have to reply or forgive me today. I'm sorry for hurting you, and I will work on myself regardless of what you decide.</p>
+
+      <div class="buttons">
+        <button class="secondary" onclick="go('home')">
+          Close this letter
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section class="screen" id="memories">
+  <div class="wrap fade">
+
+    <p class="eyebrow">A little memory album</p>
+    <h2>Moments I'll always remember.</h2>
+    <p class="tiny">Some moments, some smiles, some memories.</p>
+
+    <!-- PHOTOS: THESE FILES MUST BE IN THE SAME ROOT FOLDER AS index.html -->
+    <div class="photos">
+
+      <div class="photo-card">
+        <img src="photo1.jpg" alt="Memory one" loading="lazy">
+        <div class="photo-caption">A little moment ♡</div>
+      </div>
+
+      <div class="photo-card">
+        <img src="photo2.jpg" alt="Memory two" loading="lazy">
+        <div class="photo-caption">Another memory ♡</div>
+      </div>
+
+      <div class="photo-card">
+        <img src="photo3.jpg" alt="Memory three" loading="lazy">
+        <div class="photo-caption">One I'll remember ♡</div>
+      </div>
+
+    </div>
+
+    <!-- REFLECTION -->
+    <div class="memory">
+      <h3>What I should do better</h3>
+
+      <p>
+        Listen without defensiveness. Respect boundaries.
+        Be gentle, especially when emotions are high.
+        Never let anger or carelessness become hurtful actions.
+        Make safety and respect non-negotiable.
+      </p>
+    </div>
+
+    <!-- PROMISE -->
+    <div class="memory">
+      <h3>Not just words</h3>
+
+      <div class="promise-list">
+        <p>• Learn to manage my emotions instead of reacting.</p>
+        <p>• Respect boundaries, even when I'm upset.</p>
+        <p>• Never use physical force.</p>
+        <p>• Take responsibility without making excuses.</p>
+        <p>• Work on changing, whether or not we get back together.</p>
+      </div>
+    </div>
+
+    <!-- LETTER -->
+    <div class="memory">
+      <h3>A note for you</h3>
+
+      <p>
+        You're a person with your own feelings, boundaries,
+        dreams and choices. I am sorry I hurt you.
+        You deserve care that you can feel in actions,
+        not just words.
+      </p>
+    </div>
+
+    <div class="buttons">
+      <button class="secondary" onclick="go('home')">
+        Back to beginning
+      </button>
+    </div>
+
+    <div class="footer">
+      This page doesn't ask for a promise from you.
+      It is my responsibility to change.
+    </div>
+
+  </div>
+</section>
+
 <script>
-function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const next=document.getElementById(id);next.classList.add('active');window.scrollTo(0,0)}
-function loadPhotos(e){const files=[...e.target.files];const holder=document.getElementById('photos');holder.innerHTML='';files.forEach(f=>{const img=document.createElement('img');img.alt='A memory photo';img.src=URL.createObjectURL(f);holder.appendChild(img)});if(!files.length)holder.innerHTML='<div class="photo-placeholder">Your photo will appear here ♡</div>'}
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
+  });
+
+  const next = document.getElementById(id);
+  next.classList.add('active');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+// Decorative falling hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'floating';
+  heart.innerHTML = '♡';
+
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (12 + Math.random() * 18) + 'px';
+  heart.style.animationDuration = (6 + Math.random() * 5) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 1200);
 </script>
+
 </body>
 </html>
